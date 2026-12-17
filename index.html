@@ -1,1910 +1,746 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rajendran Eshwaran - Mobile Developer with AI Experience | iOS, Android & Game Development</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-color: #DC143C;
-            --secondary-color: #C41E3A;
-            --dark-bg: #1C1C1E;
-            --light-bg: #F2F2F7;
-            --text-primary: #000000;
-            --text-secondary: #3A3A3C;
-            --text-light: #FFFFFF;
-            --accent: #FF9500;
-            --card-bg: #FFFFFF;
-            --shadow: rgba(0, 0, 0, 0.1);
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background: var(--light-bg);
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 10px var(--shadow);
-            z-index: 1000;
-            padding: 1rem 0;
-        }
-
-        nav .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        nav .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-light);
-            text-decoration: none;
-            background: var(--primary-color);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        nav .logo:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text-secondary);
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--primary-color);
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: var(--text-light);
-            padding: 120px 2rem 80px;
-            text-align: center;
-            margin-top: 60px;
-        }
-
-        .profile-photo {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            border: 5px solid var(--text-light);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-            margin: 0 auto 2rem;
-            display: block;
-            object-fit: cover;
-            animation: fadeInDown 0.8s ease-out;
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .hero .subtitle {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            opacity: 0.95;
-            animation: fadeInUp 0.8s ease-out 0.2s backwards;
-        }
-
-        .hero .tagline {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            margin-bottom: 2rem;
-            animation: fadeInUp 0.8s ease-out 0.4s backwards;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 0.8s ease-out 0.6s backwards;
-        }
-
-        .btn {
-            padding: 0.875rem 2rem;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            display: inline-block;
-            border: 2px solid transparent;
-        }
-
-        .btn-primary {
-            background: var(--text-light);
-            color: var(--primary-color);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-light);
-            border-color: var(--text-light);
-        }
-
-        .btn-secondary:hover {
-            background: var(--text-light);
-            color: var(--primary-color);
-        }
-
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Section */
-        section {
-            padding: 80px 2rem;
-        }
-
-        section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-            text-align: center;
-        }
-
-        section .section-subtitle {
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-            margin-bottom: 3rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* About Section */
-        .about {
-            background: var(--card-bg);
-        }
-
-        .about-content {
-            max-width: 900px;
-            margin: 0 auto;
-            display: grid;
-            gap: 2rem;
-        }
-
-        .about-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-        }
-
-        .education-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .education-card {
-            background: var(--light-bg);
-            padding: 1.5rem;
-            border-radius: 12px;
-            border-left: 4px solid var(--primary-color);
-        }
-
-        .education-card h4 {
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-            font-size: 1.2rem;
-        }
-
-        .education-card p {
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        /* Skills Section */
-        .skills {
-            background: var(--light-bg);
-        }
-
-        /* Tech Arsenal Section */
-        .tech-arsenal {
-            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--text-secondary) 100%);
-            padding: 60px 2rem;
-        }
-
-        .tech-arsenal h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--text-light);
-            text-align: center;
-        }
-
-        .tech-arsenal .section-subtitle {
-            color: var(--text-light);
-        }
-
-        .tech-arsenal-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .arsenal-category {
-            background: var(--light-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px var(--shadow);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .arsenal-category:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px var(--shadow);
-        }
-
-        .arsenal-category h3 {
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-            font-size: 1.4rem;
-            text-align: center;
-        }
-
-        .tech-tools {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-            gap: 1.5rem;
-            justify-items: center;
-        }
-
-        .tech-tool {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            transition: transform 0.3s;
-            cursor: pointer;
-        }
-
-        .tech-tool:hover {
-            transform: scale(1.1);
-        }
-
-        .tech-tool-icon {
-            font-size: 3rem;
-            width: 70px;
-            height: 70px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--card-bg);
-            border-radius: 15px;
-            box-shadow: 0 2px 8px var(--shadow);
-        }
-
-        .tech-tool-icon img {
-            width: 50px;
-            height: 50px;
-            object-fit: contain;
-        }
-
-        .tech-tool-name {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            text-align: center;
-        }
-
-        @media (max-width: 768px) {
-            .tech-tools {
-                grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
-                gap: 1rem;
-            }
-
-            .tech-tool-icon {
-                width: 60px;
-                height: 60px;
-                font-size: 2.5rem;
-            }
-        }
-
-        .tech-arsenal {
-            max-width: 1000px;
-            margin: 0 auto 3rem;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-            color: var(--text-light);
-            text-align: center;
-        }
-
-        .tech-arsenal h3 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .tech-arsenal-subtitle {
-            font-size: 1.1rem;
-            opacity: 0.95;
-            margin-bottom: 2rem;
-        }
-
-        .tech-arsenal-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .tech-stat {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 1.5rem;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            transition: transform 0.3s;
-        }
-
-        .tech-stat:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .tech-stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        .tech-stat-label {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .skill-category {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px var(--shadow);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .skill-category:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px var(--shadow);
-        }
-
-        .skill-category h3 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .skill-category .icon {
-            font-size: 1.5rem;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .skill-tag {
-            background: var(--light-bg);
-            color: var(--text-secondary);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        /* Projects Section */
-        .projects {
-            background: var(--card-bg);
-        }
-
-        /* Work Experience Timeline */
-        .experience {
-            background: var(--light-bg);
-        }
-
-        .timeline {
-            max-width: 900px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 100%;
-            background: var(--primary-color);
-        }
-
-        .timeline-item {
-            margin-bottom: 3rem;
-            position: relative;
-        }
-
-        .timeline-content {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px var(--shadow);
-            width: calc(50% - 40px);
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content {
-            margin-left: auto;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 20px;
-            height: 20px;
-            background: var(--primary-color);
-            border: 4px solid var(--card-bg);
-            border-radius: 50%;
-            top: 30px;
-            z-index: 1;
-        }
-
-        .timeline-content h3 {
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-content .company {
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.3rem;
-        }
-
-        .timeline-content .duration {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-
-        @media (max-width: 768px) {
-            .timeline::before {
-                left: 20px;
-            }
-
-            .timeline-dot {
-                left: 20px;
-            }
-
-            .timeline-content {
-                width: calc(100% - 60px);
-                margin-left: 60px !important;
-            }
-        }
-
-        /* Projects Section */
-        .projects {
-            background: var(--card-bg);
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            background: var(--light-bg);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px var(--shadow);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 30px var(--shadow);
-        }
-
-        .project-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: var(--text-light);
-            padding: 2rem;
-            text-align: center;
-            position: relative;
-        }
-
-        .project-icon {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            display: flex;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-            background: rgba(255, 255, 255, 0.2);
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .project-icon img {
-            width: 60px;
-            height: 60px;
-            border-radius: 20px;
-            object-fit: cover;
-        }
-
-        .project-header h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-images {
-            display: flex;
-            gap: 1rem;
-            overflow-x: auto;
-            padding: 1rem 0;
-            margin: 1rem 0;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .project-images::-webkit-scrollbar {
-            height: 8px;
-        }
-
-        .project-images::-webkit-scrollbar-track {
-            background: var(--light-bg);
-            border-radius: 10px;
-        }
-
-        .project-images::-webkit-scrollbar-thumb {
-            background: var(--primary-color);
-            border-radius: 10px;
-        }
-
-        .project-images img {
-            height: 400px;
-            width: auto;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px var(--shadow);
-            scroll-snap-align: start;
-            flex-shrink: 0;
-            transition: transform 0.3s;
-        }
-
-        .project-images img:hover {
-            transform: scale(1.05);
-        }
-
-        @media (max-width: 768px) {
-            .project-images img {
-                height: 300px;
-            }
-        }
-
-        .project-body {
-            padding: 1.5rem;
-        }
-
-        .project-body ul {
-            list-style: none;
-            color: var(--text-secondary);
-        }
-
-        .project-body ul li {
-            padding: 0.5rem 0;
-            padding-left: 1.5rem;
-            position: relative;
-        }
-
-        .project-body ul li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--primary-color);
-            font-weight: bold;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid #ddd;
-        }
-
-        .tech-badge {
-            background: var(--primary-color);
-            color: var(--text-light);
-            padding: 0.3rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        /* Contact Section */
-        .contact {
-            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--text-secondary) 100%);
-            color: var(--text-light);
-            text-align: center;
-        }
-
-        .contact h2 {
-            color: var(--text-light);
-        }
-
-        .contact-info {
-            max-width: 600px;
-            margin: 2rem auto;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .contact-item {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 1.5rem;
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
-            transition: background 0.3s;
-        }
-
-        .contact-item:hover {
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .contact-item a {
-            color: var(--text-light);
-            text-decoration: none;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .contact-item a:hover {
-            color: var(--accent);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--dark-bg);
-            color: var(--text-light);
-            text-align: center;
-            padding: 2rem;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .profile-photo {
-                width: 140px;
-                height: 140px;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero .subtitle {
-                font-size: 1.2rem;
-            }
-
-            section h2 {
-                font-size: 2rem;
-            }
-
-            nav ul {
-                gap: 1rem;
-                font-size: 0.9rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn {
-                width: 100%;
-                max-width: 300px;
-            }
-        }
-
-        /* Mobile Menu */
-        @media (max-width: 600px) {
-            nav .logo {
-                font-size: 1.2rem;
-            }
-
-            nav ul {
-                gap: 0.5rem;
-                font-size: 0.85rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajendran Eshwaran | Senior iOS Engineer · On-Device AI & Machine Learning</title>
+<meta name="description" content="Rajendran Eshwaran – Senior iOS Engineer with 14+ years of experience in Swift, SwiftUI, on-device AI, generative AI, mobile security and fintech.">
+<meta property="og:title" content="Rajendran Eshwaran | Senior iOS Engineer · On-Device AI & ML">
+<meta property="og:description" content="14+ years building secure, high-scale iOS apps for fintech and enterprise, now focused on on-device and generative AI.">
+<meta property="og:image" content="profile-photo.jpg">
+<link rel="icon" href="profile-photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7fb; --surface:#fff; --ink:#0f172a; --ink2:#334155; --muted:#64748b; --line:#e2e8f0;
+  --navy:#9b0c1f; --navy2:#d0142c; --accent:#c8102e; --accent-soft:#fdecee; --ai:#c8102e; --ai-soft:#fdecee;
+  --sec:#8a0a1b; --sec-soft:#fbe3e6; --red-dark:#7f0a19; --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:.85rem;letter-spacing:.5px}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{color:var(--ink2);font-size:.92rem;font-weight:500;padding:8px 12px;border-radius:8px}
+.nav-links a:hover,.nav-links a.active{background:var(--accent-soft);color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:.95rem;transition:.2s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#a50d26;transform:translateY(-1px)}
+.hero .btn-primary{background:var(--accent);color:#fff}
+.hero .btn-primary:hover{background:#a50d26}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-sm{padding:8px 14px;font-size:.88rem}
+.menu-btn{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--ink)}
+
+/* Hero */
+.hero{background:radial-gradient(1100px 520px at 85% -10%,rgba(200,16,46,.22),transparent),linear-gradient(150deg,#0b1f3a 0%,#13294b 100%);color:#fff;padding:72px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+.hero-center{max-width:640px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.hero-center .profile-card{width:100%}
+.hero-center .profile-card h3{font-size:1.6rem;font-weight:800}
+.hero-center .hero-ctas{margin-top:0;justify-content:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;font-size:.82rem;color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;background:#ef233c;box-shadow:0 0 0 4px rgba(239,35,60,.25)}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.1;margin:18px 0 10px;font-weight:800;letter-spacing:-.02em}
+.hero h2{font-size:clamp(1.1rem,2vw,1.35rem);font-weight:600;color:#fff;opacity:.95;margin-bottom:16px}
+.hero p.lead{color:#fff;opacity:.92;font-size:1.05rem;max-width:620px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.profile-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:28px;text-align:center}
+.profile-card img{width:140px;height:140px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:4px solid var(--accent);box-shadow:0 0 0 6px rgba(200,16,46,.18)}
+.profile-card h3{font-size:1.15rem}
+.pc-title{font-weight:600;font-size:.95rem;margin-top:4px}
+.pc-desc{margin-top:8px;line-height:1.55}
+.profile-card .muted{color:#fff;opacity:.85;font-size:.9rem}
+.focus-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.focus-list span{font-size:.78rem;background:rgba(255,255,255,.14);color:#fff;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.3)}
+.socials{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.socials a{color:#fff;font-size:.85rem;padding:7px 12px;border-radius:8px;background:rgba(255,255,255,.15)}
+.socials a:hover{background:rgba(255,255,255,.16)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;background:var(--surface);border-radius:var(--radius) var(--radius) 0 0;box-shadow:var(--shadow)}
+.stat{padding:22px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:1.6rem;color:var(--accent);font-weight:800}
+.stat span{color:var(--muted);font-size:.88rem}
+
+/* Sections */
+section{padding:84px 0}
+.sec-head{max-width:720px;margin-bottom:40px}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.sec-head h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin:6px 0 10px}
+.sec-head p{color:var(--muted);font-size:1.02rem}
+.alt{background:var(--surface)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.about-text{padding:30px}
+.about-text p{color:var(--ink2);margin-bottom:14px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.pillar{padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.pillar b{display:block;font-size:.95rem;margin-bottom:2px}
+.pillar span{font-size:.85rem;color:var(--muted)}
+.edu{padding:30px}
+.edu h3{font-size:1.05rem;margin-bottom:16px}
+.edu-item{padding:14px 0;border-top:1px solid var(--line)}
+.edu-item:first-of-type{border-top:0;padding-top:0}
+.edu-item b{display:block}
+.edu-item span{color:var(--muted);font-size:.9rem}
+
+/* Skills */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.skill-card{padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.skill-card h3{font-size:1rem;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.skill-card h3 span{width:34px;height:34px;border-radius:9px;background:var(--accent-soft);display:grid;place-items:center;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:.82rem;padding:5px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--ink2)}
+.chip.hot,.tag.hot{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(200,16,46,.25)}
+.trend-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:linear-gradient(135deg,#9b0c1f,#c8102e);color:#fff;border-radius:var(--radius);padding:18px 22px;margin-bottom:24px}
+.trend-bar b{margin-right:6px}
+.trend-bar span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 11px;border-radius:999px;font-size:.84rem;font-weight:600}
+.legend{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* AI + Security */
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.ai-card{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);border-top:4px solid var(--ai)}
+.ai-icon{font-size:1.6rem;width:48px;height:48px;border-radius:12px;background:var(--ai-soft);display:grid;place-items:center;margin-bottom:14px}
+.ai-card h3{font-size:1.05rem}
+.ai-card p{color:var(--ink2);font-size:.93rem;margin:8px 0 14px;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:.86rem}
+.comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.comp-card{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);border-top:4px solid var(--sec)}
+.comp-icon{font-size:1.5rem;width:46px;height:46px;border-radius:12px;background:var(--sec-soft);display:grid;place-items:center;margin-bottom:12px}
+.comp-card h3{font-size:1.05rem}
+.comp-card ul{margin-top:12px;padding-left:18px;color:var(--ink2);font-size:.92rem}
+.comp-card li{margin:4px 0}
+.subhead{font-size:1.2rem;font-weight:700;margin:48px 0 18px;display:flex;align-items:center;gap:10px}
+
+/* Timeline */
+.timeline{position:relative;padding-left:28px}
+.timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:18px}
+.tl-dot{position:absolute;left:-28px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:4px solid var(--accent)}
+.tl-card{padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.tl-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.tl-top h3{font-size:1.08rem}
+.at{color:var(--accent);font-weight:700}
+.tl-date{font-size:.85rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+.tl-org{font-weight:600;color:var(--ink2);margin:2px 0 8px}
+.tl-card p{color:var(--ink2);font-size:.94rem}
+
+/* Projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.filter{border:1px solid var(--line);background:var(--surface);color:var(--ink2);padding:8px 16px;border-radius:999px;font-weight:600;font-size:.9rem;cursor:pointer;font-family:inherit}
+.filter.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:22px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column}
+.project.hide{display:none}
+.project-head{display:flex;gap:14px;align-items:flex-start}
+.project-icon{flex:0 0 56px;height:56px;border-radius:14px;overflow:hidden;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:1.6rem}
+.project-icon img{width:100%;height:100%;object-fit:contain;background:#fff}
+.project h3{font-size:1.12rem;line-height:1.3;margin-top:4px}
+.badge{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+.badge-professional{background:var(--accent-soft);color:var(--accent)}
+.badge-personal{background:#f1f5f9;color:#334155}
+.badge-games{background:#fff4e5;color:#b45309}
+.role{font-weight:600;color:var(--ink2);margin-top:14px;font-size:.95rem}
+.summary{color:var(--ink2);font-size:.93rem;margin-top:4px}
+.gallery{display:flex;gap:10px;overflow-x:auto;padding:16px 2px 10px;scroll-snap-type:x mandatory}
+.gallery::-webkit-scrollbar{height:6px}.gallery::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+.shot{flex:0 0 auto;border:0;background:none;padding:0;cursor:zoom-in;scroll-snap-align:start;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.12);transition:transform .2s}
+.shot:hover{transform:translateY(-3px)}
+.shot img{height:260px;width:auto;object-fit:cover}
+.highlights{margin-top:10px}
+.highlights summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--accent);padding:6px 0}
+.highlights ul{padding-left:18px;color:var(--ink2);font-size:.91rem}
+.highlights li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:.76rem;font-weight:600;padding:4px 9px;border-radius:6px;background:var(--accent-soft);color:#9f1239}
+.card-link{margin-top:16px;font-weight:600;font-size:.92rem;align-self:flex-start}
+
+/* Contact */
+.contact{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:24px;padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.contact h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
+.contact p{color:#fff;opacity:.92;margin-top:8px}
+.contact-links{display:grid;gap:12px}
+.contact-links a{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:14px 18px;border-radius:12px;color:#fff;font-weight:500}
+.contact-links a:hover{background:rgba(255,255,255,.14)}
+footer{padding:24px 0;text-align:center;color:#fff;background:var(--accent);font-size:.88rem}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(2,6,23,.92);display:none;align-items:center;justify-content:center;z-index:100;flex-direction:column}
+.lightbox.open{display:flex}
+.lightbox img{height:min(78vh,640px);width:auto;max-width:90vw;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lightbox .cap{color:#cbd5e1;margin-top:14px;font-size:.92rem}
+.lb-btn{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.lb-btn:hover{background:rgba(255,255,255,.22)}
+.lb-prev{left:24px;top:50%}.lb-next{right:24px;top:50%}.lb-close{right:24px;top:24px}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero-grid,.about-grid,.contact{grid-template-columns:1fr}
+  .comp-grid{grid-template-columns:1fr}
+  .projects{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .menu-btn{display:block}
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:10px 16px 16px;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav .btn-primary{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  section{padding:60px 0}
+  .skills-grid{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}
+  .shot img{height:220px}
+  .contact{padding:28px}
+  .lb-prev{left:8px}.lb-next{right:8px}
+}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <a href="#" class="logo">RE</a>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#tech-arsenal">Tech Arsenal</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="brand-mark">RE</span>Rajendran Eshwaran</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#ai-security">AI &amp; Security</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm" href="Rajendran_Eshwaran_Senior_iOS_OnDevice_AI_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-center">
+      <span class="eyebrow"><span class="dot"></span>Open to Senior iOS and On-Device AI roles</span>
+      <aside class="profile-card">
+        <img src="profile-photo.jpg" alt="Rajendran Eshwaran">
+        <h3>Rajendran Eshwaran</h3>
+        <p class="pc-title">Senior iOS Engineer · On-Device AI &amp; Machine Learning</p>
+        <p class="muted pc-desc">14+ years building secure, high-scale iOS apps for fintech and enterprise, from global money transfer to field-service iPad apps. Now focused on on-device AI and generative AI features built with Core ML, Vision, Apple Foundation Models and LLM APIs.</p>
+        <div class="focus-list">
+          <span>Swift 6</span><span>SwiftUI</span><span>React Native</span><span>Python</span><span>Core ML</span><span>Vision</span><span>Foundation Models</span><span>LLM Integration</span><span>Mobile Security</span><span>Fintech</span>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <img src="profile-photo.jpg" alt="Rajendran Eshwaran" class="profile-photo">
-        <h1>Rajendran Eshwaran</h1>
-        <p class="subtitle">Mobile Developer with AI Experience (Native & Hybrid)</p>
-        <p class="tagline">Crafting innovative iOS, Android & Game applications with cutting-edge AI integration</p>
-        <div class="cta-buttons">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        <div class="socials">
+          <a href="https://linkedin.com/in/rajendraneshwaran" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/rajendraneshwaran" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:rajendraneshwaran2010@gmail.com">Email</a>
         </div>
-    </section>
+      </aside>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn btn-ghost" href="Rajendran_Eshwaran_Senior_iOS_OnDevice_AI_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+        <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>14+</b><span>Years in iOS development</span></div>
+      <div class="stat"><b>20+</b><span>Apps &amp; games shipped</span></div>
+      <div class="stat"><b>Fintech</b><span>Payments, KYC &amp; fraud workflows</span></div>
+      <div class="stat"><b>AI + Security</b><span>On-device AI &amp; OWASP MASVS</span></div>
+    </div>
+  </div>
+</header>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <p class="section-subtitle">Passionate iOS developer with expertise in building scalable, user-centric mobile applications</p>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>Seasoned Mobile Application Developer with extensive experience crafting innovative iOS, Android, and game applications. Expert in native iOS development (SwiftUI, Swift, Objective-C) and hybrid solutions (React-Native, TypeScript), delivering cutting-edge mobile experiences across diverse platforms.</p>
-                </div>
-
-                <div class="education-grid">
-                    <div class="education-card">
-                        <h4>🎓 Master of Computer Application (MCA)</h4>
-                        <p><strong>Computer Technology</strong></p>
-                        <p>Pavendar Bharathidhasan College of Engineering & Technology – Anna University</p>
-                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Advanced coursework in Computer Organization, Problem Solving and Programming, Data Structure, Object Oriented Programming, Design and Analysis of Algorithms, Database Management System, Computer Network, Software Engineering, Object Oriented Analysis and Design, Software Quality Management, Software Project Management, XML and Web Services, Operating System, and Network Programming.</p>
-                    </div>
-                    <div class="education-card">
-                        <h4>🎓 Bachelor of Computer Application (BCA)</h4>
-                        <p><strong>Bharathiar University</strong></p>
-                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Comprehensive foundation in Digital Fundamental & Computer Organization, Programming in C, System Analysis and Design, Object Oriented Programming, Computer-based Optimization Technique, Software Engineering, Client/Server Technique, Data Structure and Algorithm, Relational Database Management, Operating System, Computer Network, and JAVA Programming.</p>
-                    </div>
-                </div>
-            </div>
+<section id="about" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">About</span>
+      <h2>Building secure, intelligent iOS experiences</h2>
+      <p>Native iOS specialist with deep fintech experience and a growing focus on AI.</p>
+    </div>
+    <div class="about-grid">
+      <div class="card about-text reveal">
+        <p>I'm a Senior iOS Engineer with 14+ years of experience building native iOS applications in Swift, SwiftUI, UIKit and Objective-C, plus hybrid apps with React Native and TypeScript.</p>
+        <p>As iOS Tech Lead at MoneyGram International, I led a modular MVVM-C and Clean Architecture app and delivered fintech features: fraud detection workflows, OCR-based identity document scanning for KYC, an in-app chatbot and secure Trustly and Plaid payment flows.</p>
+        <p>Today I focus on on-device and generative AI for mobile: Core ML, Vision, Apple Foundation Models, Apple Intelligence, and LLM integration with streaming responses, tool use and RAG. I build with Swift 6 concurrency, strong mobile security and privacy, CI/CD, and mentoring.</p>
+        <div class="pillars">
+          <div class="pillar"><b>🧠 On-Device AI</b><span>Core ML, Vision, Foundation Models</span></div>
+          <div class="pillar"><b>✨ Generative AI</b><span>Claude API, RAG, agentic patterns</span></div>
+          <div class="pillar"><b>🛡️ Mobile Security</b><span>OWASP MASVS, pinning, CryptoKit</span></div>
+          <div class="pillar"><b>💳 Fintech</b><span>Payments, KYC, PCI DSS, AML</span></div>
         </div>
-    </section>
+      </div>
+      <div class="card edu reveal">
+        <h3>🎓 Education</h3>
+        <div class="edu-item"><b>Master of Computer Applications (MCA)</b><span>Anna University – Pavendar Bharathidhasan College of Engineering &amp; Technology · 2010</span></div>
+        <div class="edu-item"><b>Bachelor of Computer Applications (BCA)</b><span>Bharathiar University · 2007</span></div>
+        <div class="edu-item"><b>Continuing Education</b><span>DeepLearning.AI: agentic AI, tool use, RAG and multi-agent systems</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
-        <div class="container">
-            <h2>Technical Expertise</h2>
-            <p class="section-subtitle">A comprehensive toolkit for building world-class iOS applications</p>
-            
-            
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3><span class="icon">💻</span> Languages & Frameworks</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Swift 1-6.1</span>
-                        <span class="skill-tag">SwiftUI</span>
-                        <span class="skill-tag">Objective-C</span>
-                        <span class="skill-tag">UIKit</span>
-                        <span class="skill-tag">React-Native</span>
-                        <span class="skill-tag">TypeScript</span>
-                        <span class="skill-tag">C/C++</span>
-                        <span class="skill-tag">Java</span>
-                    </div>
-                </div>
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Technical Skills</span>
+      <h2>Expertise across the iOS stack</h2>
+      <p>From on-device AI and LLMs to architecture, security, payments and delivery.</p>
+    </div>
+    <div class="trend-bar reveal"><b>🔥 Trending now</b><span>Apple Foundation Models</span><span>Core ML</span><span>LLM Integration</span><span>RAG</span><span>Agentic AI</span><span>Swift 6 Concurrency</span><span>SwiftUI</span><span>OWASP MASVS</span><span>Zero Trust</span><span>Python</span></div>
+    <div class="skills-grid">
+      <div class="skill-card reveal"><h3><span>🧠</span>On-Device AI &amp; ML</h3><div class="chips"><span class="chip">Core ML</span><span class="chip">Vision</span><span class="chip">Apple Foundation Models</span><span class="chip">Apple Intelligence</span><span class="chip">App Intents</span><span class="chip">OCR</span><span class="chip">On-device inference</span><span class="chip">Privacy-preserving AI</span></div></div>
+      <div class="skill-card reveal"><h3><span>✨</span>Generative AI &amp; LLMs</h3><div class="chips"><span class="chip">Anthropic Claude API</span><span class="chip">LLM integration</span><span class="chip">Streaming (AsyncSequence)</span><span class="chip">Prompt engineering</span><span class="chip">Tool use / function calling</span><span class="chip">RAG</span><span class="chip">Agentic AI patterns</span><span class="chip">Multi-agent systems</span></div></div>
+      <div class="skill-card reveal"><h3><span>🛡️</span>Mobile Security</h3><div class="chips"><span class="chip">OWASP MASVS</span><span class="chip">OWASP Mobile Top 10</span><span class="chip">SSL/TLS &amp; public-key pinning</span><span class="chip">App Transport Security</span><span class="chip">Keychain access control</span><span class="chip">CryptoKit</span><span class="chip">Data Protection API</span><span class="chip">Face ID / Touch ID</span><span class="chip">Anti-tampering</span><span class="chip">Screen-recording protection</span><span class="chip">Zero Trust</span><span class="chip">WKWebView hardening</span><span class="chip">Deep link validation</span></div></div>
+      <div class="skill-card reveal"><h3><span>💻</span>Languages</h3><div class="chips"><span class="chip">Swift</span><span class="chip">Objective-C</span><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">VB.NET</span></div></div>
+      <div class="skill-card reveal"><h3><span>📱</span>iOS Frameworks &amp; UI</h3><div class="chips"><span class="chip">SwiftUI</span><span class="chip">UIKit</span><span class="chip">Combine</span><span class="chip">SwiftData</span><span class="chip">Core Data</span><span class="chip">AVFoundation</span><span class="chip">CoreLocation</span><span class="chip">MapKit</span><span class="chip">RealityKit</span><span class="chip">ARKit</span><span class="chip">WidgetKit</span><span class="chip">Live Activities</span><span class="chip">StoreKit</span><span class="chip">PassKit</span></div></div>
+      <div class="skill-card reveal"><h3><span>🏗️</span>Architecture</h3><div class="chips"><span class="chip">MVVM</span><span class="chip">MVVM-C</span><span class="chip">Clean Architecture</span><span class="chip">Coordinator</span><span class="chip">Router</span><span class="chip">Protocol-oriented</span><span class="chip">Dependency injection</span><span class="chip">SOLID</span><span class="chip">Modularization</span><span class="chip">SPM</span><span class="chip">CocoaPods</span></div></div>
+      <div class="skill-card reveal"><h3><span>⚡</span>Concurrency</h3><div class="chips"><span class="chip">Swift 6 strict concurrency</span><span class="chip">async/await</span><span class="chip">Actors</span><span class="chip">@MainActor</span><span class="chip">TaskGroup</span><span class="chip">Sendable</span><span class="chip">GCD</span><span class="chip">OperationQueue</span></div></div>
+      <div class="skill-card reveal"><h3><span>🔌</span>Networking &amp; Backend</h3><div class="chips"><span class="chip">URLSession</span><span class="chip">REST</span><span class="chip">GraphQL (Apollo iOS)</span><span class="chip">Alamofire</span><span class="chip">JSON</span><span class="chip">Node.js</span><span class="chip">Vapor</span><span class="chip">Firebase</span></div></div>
+      <div class="skill-card reveal"><h3><span>💳</span>Payments</h3><div class="chips"><span class="chip">Apple Pay</span><span class="chip">Stripe</span><span class="chip">Plaid</span><span class="chip">Trustly</span><span class="chip">PayPal</span><span class="chip">In-App Purchases</span><span class="chip">PassKit</span><span class="chip">Apple Wallet</span></div></div>
+      <div class="skill-card reveal"><h3><span>🧪</span>Testing &amp; Quality</h3><div class="chips"><span class="chip">XCTest</span><span class="chip">XCUITest</span><span class="chip">Swift Testing</span><span class="chip">TDD</span><span class="chip">Mocking</span><span class="chip">Snapshot testing</span><span class="chip">VoiceOver</span><span class="chip">Dynamic Type</span><span class="chip">Localization</span></div></div>
+      <div class="skill-card reveal"><h3><span>🚀</span>CI/CD &amp; Tools</h3><div class="chips"><span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span><span class="chip">Jenkins</span><span class="chip">Fastlane</span><span class="chip">Xcode Cloud</span><span class="chip">TestFlight</span><span class="chip">App Store Connect</span><span class="chip">Git</span><span class="chip">JIRA</span><span class="chip">Figma</span><span class="chip">Claude</span><span class="chip">Cursor</span><span class="chip">GitHub Copilot</span></div></div>
+      <div class="skill-card reveal"><h3><span>📊</span>Performance &amp; Monitoring</h3><div class="chips"><span class="chip">Instruments</span><span class="chip">Memory leak analysis</span><span class="chip">Thread Checker</span><span class="chip">Energy profiling</span><span class="chip">OSLog</span><span class="chip">Crashlytics</span><span class="chip">AppsFlyer</span><span class="chip">Splunk</span><span class="chip">Remote Config</span><span class="chip">LaunchDarkly</span></div></div>
+    </div>
+  </div>
+</section>
 
-                <div class="skill-category">
-                    <h3><span class="icon">🛠️</span> Development Tools</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Xcode 13-16</span>
-                        <span class="skill-tag">Instruments</span>
-                        <span class="skill-tag">Analyzer</span>
-                        <span class="skill-tag">Sketch</span>
-                        <span class="skill-tag">Figma</span>
-                        <span class="skill-tag">Android Studio</span>
-                    </div>
-                </div>
+<section id="ai-security" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">AI, Security &amp; Compliance</span>
+      <h2>AI &amp; machine learning projects</h2>
+      <p>Hands-on work with on-device ML, LLM integration and agentic AI.</p>
+    </div>
+    <div class="ai-grid">
+      <article class="ai-card reveal">
+        <div class="ai-icon">🤖</div>
+        <h3>Generative AI iOS Assistant</h3><p class="meta">Swift · Claude API</p>
+        <p>SwiftUI app integrating the Anthropic Claude API through an actor-based networking client with MVVM, real-time streaming responses and secure Keychain API key storage.</p>
+        <div class="tags"><span class="tag">Claude API</span><span class="tag">Streaming</span><span class="tag">Actors</span><span class="tag">Keychain</span><span class="tag">MVVM</span></div>
+      </article>
+      <article class="ai-card reveal">
+        <div class="ai-icon">🪪</div>
+        <h3>On-Device ID Scanner</h3><p class="meta">Vision · SwiftUI</p>
+        <p>Scans identity documents with VNDocumentCameraViewController and on-device Vision text recognition. Built with @Observable, protocol-based dependency injection and mock-based unit tests.</p>
+        <div class="tags"><span class="tag">Vision</span><span class="tag">OCR</span><span class="tag">On-Device AI</span><span class="tag">@Observable</span><span class="tag">DI</span></div>
+      </article>
+      <article class="ai-card reveal">
+        <div class="ai-icon">📈</div>
+        <h3>Stock Notification App</h3><p class="meta">Swift Concurrency · SwiftData</p>
+        <p>Market alerts from Finnhub and Polygon APIs with an actor-based networking layer and SwiftData persistence.</p>
+        <div class="tags"><span class="tag">Swift Concurrency</span><span class="tag">SwiftData</span><span class="tag">REST APIs</span></div>
+      </article>
+      <article class="ai-card reveal">
+        <div class="ai-icon">🎓</div>
+        <h3>Agentic AI Coursework</h3><p class="meta">DeepLearning.AI</p>
+        <p>Agentic AI design patterns including tool use, retrieval-augmented generation (RAG) and multi-agent systems.</p>
+        <div class="tags"><span class="tag">Agentic AI</span><span class="tag">Tool Use</span><span class="tag">RAG</span><span class="tag">Multi-Agent</span></div>
+      </article>
+    </div>
+    <h3 class="subhead">🛡️ Compliance &amp; Privacy</h3>
+    <div class="comp-grid">
+      <div class="comp-card reveal"><div class="comp-icon">💵</div><h3>Financial Compliance</h3><p class="meta">Money and fraud: industry rules and financial laws</p>
+        <ul><li>PCI DSS (Payment Card Industry Data Security Standard)</li><li>AML (Anti-Money Laundering)</li><li>KYC identity verification</li><li>Fraud detection</li></ul></div>
+      <div class="comp-card reveal"><div class="comp-icon">🔒</div><h3>Data Privacy Regulations</h3><p class="meta">Personal privacy: government laws</p>
+        <ul><li>GDPR (General Data Protection Regulation)</li><li>CCPA (California Consumer Privacy Act)</li></ul></div>
+      <div class="comp-card reveal"><div class="comp-icon">🍎</div><h3>Apple Privacy Requirements</h3><p class="meta">Apple&#x27;s own App Store privacy rules</p>
+        <ul><li>Privacy Manifests (PrivacyInfo.xcprivacy)</li><li>App Tracking Transparency (ATT)</li><li>App Store privacy labels</li></ul></div>
+    </div>
+  </div>
+</section>
 
-                <div class="skill-category">
-                    <h3><span class="icon">🤖</span> AI & Modern Tools</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Cursor AI</span>
-                        <span class="skill-tag">Claude</span>
-                        <span class="skill-tag">GitHub Copilot</span>
-                        <span class="skill-tag">CoreML</span>
-                        <span class="skill-tag">ARKit</span>
-                        <span class="skill-tag">Apple Intelligence</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">🏗️</span> Architecture & Patterns</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">MVVM</span>
-                        <span class="skill-tag">Clean Architecture</span>
-                        <span class="skill-tag">Coordinator Pattern</span>
-                        <span class="skill-tag">SOLID Principles</span>
-                        <span class="skill-tag">MVC</span>
-                        <span class="skill-tag">Protocol-Oriented</span>
-                        <span class="skill-tag">TDD</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">⚡</span> Concurrency & Threading</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">async/await</span>
-                        <span class="skill-tag">Actors</span>
-                        <span class="skill-tag">TaskGroup</span>
-                        <span class="skill-tag">GCD</span>
-                        <span class="skill-tag">Operation Queue</span>
-                        <span class="skill-tag">DispatchGroup</span>
-                        <span class="skill-tag">Semaphore</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">🔌</span> APIs & Integration</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">REST API</span>
-                        <span class="skill-tag">GraphQL</span>
-                        <span class="skill-tag">Apollo iOS</span>
-                        <span class="skill-tag">URLSession</span>
-                        <span class="skill-tag">Combine</span>
-                        <span class="skill-tag">AFNetworking</span>
-                        <span class="skill-tag">Alamofire</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">💾</span> Data & Storage</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Core Data</span>
-                        <span class="skill-tag">UserDefaults</span>
-                        <span class="skill-tag">Keychain Services</span>
-                        <span class="skill-tag">Realm</span>
-                        <span class="skill-tag">SQLite</span>
-                        <span class="skill-tag">Firebase</span>
-                        <span class="skill-tag">Cloud Storage</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">💳</span> Payment Integration</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Trustly</span>
-                        <span class="skill-tag">Plaid</span>
-                        <span class="skill-tag">PayPal</span>
-                        <span class="skill-tag">Stripe</span>
-                        <span class="skill-tag">Apple Pay</span>
-                        <span class="skill-tag">In-App Purchase</span>
-                        <span class="skill-tag">Apple Wallet</span>
-                        <span class="skill-tag">PassKit</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">🎬</span> Media & Animation</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">AVFoundation</span>
-                        <span class="skill-tag">AVPlayer</span>
-                        <span class="skill-tag">MPEG-DASH</span>
-                        <span class="skill-tag">HLS</span>
-                        <span class="skill-tag">Lottie</span>
-                        <span class="skill-tag">CoreAnimation</span>
-                        <span class="skill-tag">Nuke</span>
-                        <span class="skill-tag">Kingfisher</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">🎮</span> Game Development</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">SceneKit</span>
-                        <span class="skill-tag">SpriteKit</span>
-                        <span class="skill-tag">Cocos2D</span>
-                        <span class="skill-tag">Cocos2DX</span>
-                        <span class="skill-tag">Unity</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">🔧</span> Package Management</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Swift Package Manager</span>
-                        <span class="skill-tag">CocoaPods</span>
-                        <span class="skill-tag">Carthage</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">🧪</span> Testing & Quality</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">XCTest</span>
-                        <span class="skill-tag">XCUITest</span>
-                        <span class="skill-tag">SwiftTesting</span>
-                        <span class="skill-tag">SwiftLint</span>
-                        <span class="skill-tag">Thread Checker</span>
-                        <span class="skill-tag">Memory Checker</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">🚀</span> CI/CD & DevOps</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">GitHub Actions</span>
-                        <span class="skill-tag">GitLab Pipeline</span>
-                        <span class="skill-tag">FastLane</span>
-                        <span class="skill-tag">Jenkins</span>
-                        <span class="skill-tag">TestFlight</span>
-                        <span class="skill-tag">App Store Connect</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">📊</span> Analytics & Monitoring</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">AppsFlyer</span>
-                        <span class="skill-tag">ContentSquare</span>
-                        <span class="skill-tag">Crashlytics</span>
-                        <span class="skill-tag">Google Analytics</span>
-                        <span class="skill-tag">Splunk</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">📱</span> Connectivity</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">iBeacon</span>
-                        <span class="skill-tag">NFC</span>
-                        <span class="skill-tag">WiFi</span>
-                        <span class="skill-tag">Bluetooth</span>
-                        <span class="skill-tag">Push Notifications</span>
-                        <span class="skill-tag">Deep Linking</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><span class="icon">⚙️</span> Project Management</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">JIRA</span>
-                        <span class="skill-tag">Scrum</span>
-                        <span class="skill-tag">Agile</span>
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">GitHub</span>
-                        <span class="skill-tag">GitLab</span>
-                        <span class="skill-tag">Bitbucket</span>
-                    </div>
-                </div>
-            </div>
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Experience</span>
+      <h2>Professional journey</h2>
+      <p>Fourteen years of shipping mobile products, from games to global fintech.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-top"><h3>iOS Tech Lead <span class="at">· MoneyGram International</span></h3><span class="tl-date">Apr 2022 – Apr 2026</span></div>
+          <p>Led the MoneyGram Money Transfer &amp; Wallet iOS app: modular Swift 6 architecture, OCR-based KYC ID scanning, fraud detection workflows, in-app chatbot, Trustly and Plaid payments, CI/CD and release ownership, code standards and mentoring.</p>
+          <div class="tags"><span class="tag">Swift 6</span><span class="tag">SwiftUI</span><span class="tag">MVVM-C</span><span class="tag">KYC / OCR</span><span class="tag">Payments</span></div>
         </div>
-    </section>
-
-    <!-- Tech Arsenal Section -->
-    <section class="tech-arsenal" id="tech-arsenal">
-        <div class="container">
-            <h2>Tech Arsenal</h2>
-            <p class="section-subtitle">Core tools and technologies powering development excellence</p>
-            <div class="tech-arsenal-grid">
-                <div class="arsenal-category">
-                    <h3>Programming Languages</h3>
-                    <div class="tech-tools">
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon"><img src="tech-swift.png" alt="Swift"></div>
-                            <div class="tech-tool-name">Swift</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon"><img src="tech-swiftui.png" alt="SwiftUI"></div>
-                            <div class="tech-tool-name">SwiftUI</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon"><img src="tech-objc.png" alt="Objective-C"></div>
-                            <div class="tech-tool-name">Objective-C</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon"><img src="tech-cpp.png" alt="C++"></div>
-                            <div class="tech-tool-name">C++</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon"><img src="tech-csharp.png" alt="C#"></div>
-                            <div class="tech-tool-name">C#</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon"><img src="tech-java.png" alt="Java"></div>
-                            <div class="tech-tool-name">Java</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon"><img src="tech-kotlin.png" alt="Kotlin"></div>
-                            <div class="tech-tool-name">Kotlin</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon"><img src="tech-typescript.png" alt="TypeScript"></div>
-                            <div class="tech-tool-name">TypeScript</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon"><img src="tech-html.png" alt="HTML"></div>
-                            <div class="tech-tool-name">HTML</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="arsenal-category">
-                    <h3>Development Tools & IDEs</h3>
-                    <div class="tech-tools">
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🔨</div>
-                            <div class="tech-tool-name">Xcode</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon"><img src="tech-androidstudio.png" alt="Android Studio"></div>
-                            <div class="tech-tool-name">Android Studio</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">💻</div>
-                            <div class="tech-tool-name">VS Code</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon"><img src="tech-unity.png" alt="Unity"></div>
-                            <div class="tech-tool-name">Unity</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">📦</div>
-                            <div class="tech-tool-name">SPM</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🥥</div>
-                            <div class="tech-tool-name">CocoaPods</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon"><img src="tech-reactnative.png" alt="React-Native"></div>
-                            <div class="tech-tool-name">React-Native</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="arsenal-category">
-                    <h3>Database & Storage</h3>
-                    <div class="tech-tools">
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">💾</div>
-                            <div class="tech-tool-name">Core Data</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">📊</div>
-                            <div class="tech-tool-name">SwiftData</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🗄️</div>
-                            <div class="tech-tool-name">SQLite</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🔥</div>
-                            <div class="tech-tool-name">Firebase</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">☁️</div>
-                            <div class="tech-tool-name">Cloud Storage</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🔐</div>
-                            <div class="tech-tool-name">Keychain</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">💎</div>
-                            <div class="tech-tool-name">Realm</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🍃</div>
-                            <div class="tech-tool-name">MongoDB</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="arsenal-category">
-                    <h3>AI Tools & Frameworks</h3>
-                    <div class="tech-tools">
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🤖</div>
-                            <div class="tech-tool-name">Claude</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🐙</div>
-                            <div class="tech-tool-name">GitHub Copilot</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">✨</div>
-                            <div class="tech-tool-name">Gemini</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">⚡</div>
-                            <div class="tech-tool-name">Cursor</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🧠</div>
-                            <div class="tech-tool-name">CoreML</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">👁️</div>
-                            <div class="tech-tool-name">CoreVision</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="arsenal-category">
-                    <h3>Audio/Video Streaming</h3>
-                    <div class="tech-tools">
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">📺</div>
-                            <div class="tech-tool-name">MPEG-DASH</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🎬</div>
-                            <div class="tech-tool-name">HLS</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🌊</div>
-                            <div class="tech-tool-name">Smooth Streaming</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">📡</div>
-                            <div class="tech-tool-name">HSD</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🎵</div>
-                            <div class="tech-tool-name">AVFoundation</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="arsenal-category">
-                    <h3>Network & Proxy</h3>
-                    <div class="tech-tools">
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">📮</div>
-                            <div class="tech-tool-name">Postman</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🔌</div>
-                            <div class="tech-tool-name">REST API</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🔍</div>
-                            <div class="tech-tool-name">Charles</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🛡️</div>
-                            <div class="tech-tool-name">ProxyMan</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">📊</div>
-                            <div class="tech-tool-name">GraphQL</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🌐</div>
-                            <div class="tech-tool-name">URLSession</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🔥</div>
-                            <div class="tech-tool-name">Alamofire</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="arsenal-category">
-                    <h3>CI/CD & DevOps</h3>
-                    <div class="tech-tools">
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">⚙️</div>
-                            <div class="tech-tool-name">GitHub Actions</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🦊</div>
-                            <div class="tech-tool-name">GitLab Pipeline</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🪣</div>
-                            <div class="tech-tool-name">BitBucket</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🎋</div>
-                            <div class="tech-tool-name">Bamboo</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🚀</div>
-                            <div class="tech-tool-name">FastLane</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">👷</div>
-                            <div class="tech-tool-name">Jenkins</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">✈️</div>
-                            <div class="tech-tool-name">TestFlight</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🏪</div>
-                            <div class="tech-tool-name">App Store</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="arsenal-category">
-                    <h3>UX & Animation</h3>
-                    <div class="tech-tools">
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🎨</div>
-                            <div class="tech-tool-name">Figma</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">✏️</div>
-                            <div class="tech-tool-name">Sketch</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🖌️</div>
-                            <div class="tech-tool-name">Adobe Illustrator</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🎮</div>
-                            <div class="tech-tool-name">SpriteKit</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">💫</div>
-                            <div class="tech-tool-name">Lottie</div>
-                        </div>
-                        <div class="tech-tool">
-                            <div class="tech-tool-icon">🌟</div>
-                            <div class="tech-tool-name">CoreAnimation</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-top"><h3>Senior Mobile Application Analyst <span class="at">· AmeriGas</span></h3><span class="tl-date">Mar 2019 – Mar 2022</span></div>
+          <p>Built the AmeriGas Cylinder enterprise iPad app for field drivers and designed QManager, an internal Swift/SwiftUI framework for request monitoring and retry, with full test suites and documentation.</p>
+          <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Enterprise iPad</span><span class="tag">Frameworks</span></div>
         </div>
-    </section>
-
-    <!-- Work Experience Section -->
-    <section class="experience" id="experience">
-        <div class="container">
-            <h2>Work Experience</h2>
-            <p class="section-subtitle">Professional mobile development experience</p>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Senior iOS-Mobile Application Analyst</h3>
-                        <p class="company">MoneyGram Internationals</p>
-                        <p class="duration">April 2022 - Present</p>
-                        <p>Leading development of MoneyGram Money Transfer & Wallet App with focus on payment gateway integration (Trustly, Plaid), CI/CD pipeline configuration, and deep linking implementation. Utilizing Swift 6, SwiftUI, MVVM+Coordinator pattern with comprehensive testing methodologies.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Senior Mobile Application Analyst</h3>
-                        <p class="company">AmeriGas</p>
-                        <p class="duration">March 2019 - March 2022</p>
-                        <p>Developed enterprise iPad applications (AmeriGas Cylinder, QManager Framework) for service providers. Created custom iOS frameworks in SwiftUI with comprehensive testing suites and maintained compatibility across iOS versions.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Senior Mobile Application Developer</h3>
-                        <p class="company">Lakeba IT Solutions</p>
-                        <p class="duration">August 2014 - February 2018</p>
-                        <p>Built diverse portfolio of iOS applications including Voice Pro audio suite (recording, editing, converting), Musixxi applications, location-based services (Envi, Trivia Pic NSW, Crowded Mirror), and specialized apps with advanced features like 360° video playback and payment integration.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Senior iPhone Developer</h3>
-                        <p class="company">Trikut Info Service</p>
-                        <p class="duration">April 2014 - July 2014</p>
-                        <p>Provided development support for Omni Collaboration video and audio call management system.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Senior iPhone Developer</h3>
-                        <p class="company">Ru Information Technologies</p>
-                        <p class="duration">September 2013 - March 2014</p>
-                        <p>Developed iOS games (Furries, Kool2Bkind) with full gameplay implementation, in-app purchases, ad management, and App Store submission expertise.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>iPhone Developer</h3>
-                        <p class="company">Vapssky Technologies (NKA Buddies Infotech)</p>
-                        <p class="duration">March 2011 - September 2013</p>
-                        <p>Created multiple iOS applications (Smart Alarm suite, Globe Tipper, Unit Converter) and games (Draco the Dragon, Rogue Town, Freaky Flipster, Get Out of My Island, T-Bone Jackson, Techno Kitten) with platform mechanics, physics systems, and monetization features.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Junior Game Developer</h3>
-                        <p class="company">Sun & Xbots Technologies</p>
-                        <p class="duration">June 2010 - March 2011</p>
-                        <p>Developed browser-based online games, gaining foundational experience in game development and launching professional mobile development career.</p>
-                    </div>
-                </div>
-            </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-top"><h3>Senior Mobile Application Developer <span class="at">· Lakeba IT Solutions</span></h3><span class="tl-date">Aug 2014 – Feb 2018</span></div>
+          <p>Delivered consumer iOS apps including Envi, Consensus, Trivia Pic NSW and NSW Seniors Card, and audio apps Voice Pro and the Musixxi suite, integrating native C/C++ audio libraries.</p>
+          <div class="tags"><span class="tag">Swift</span><span class="tag">AVFoundation</span><span class="tag">MapKit</span><span class="tag">Payments</span></div>
         </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="projects" id="projects">
-        <div class="container">
-            <h2>Featured Projects</h2>
-            <p class="section-subtitle">Real-world applications showcasing technical expertise and innovation</p>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-icon"><img src="icon-moneygram.png" alt="MoneyGram"></span>
-                        <h3>MoneyGram Money Transfer & Wallet App</h3>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">MoneyGram Internationals (April 2022 - Present)</p>
-                    </div>
-                    <div class="project-body">
-                        <p style="margin-bottom: 1rem; font-weight: 600;">Senior iOS-Mobile Application Analyst</p>
-                        <p style="margin-bottom: 1rem; font-style: italic;">Enhanced money transfer features enabling customers to add aliases to MoneyGram accounts and improve Send & Receive Money functionality.</p>
-                        
-                        <div class="project-images">
-                            <img src="moneygram-1.png" alt="MoneyGram Plus Rewards">
-                            <img src="moneygram-2.png" alt="MoneyGram Location Finder">
-                            <img src="moneygram-3.png" alt="MoneyGram Send Money">
-                            <img src="moneygram-4.png" alt="MoneyGram Countries">
-                            <img src="moneygram-5.png" alt="MoneyGram Apple Pay">
-                        </div>
-
-                        <ul>
-                            <li>Identified functional requirements and maintained design documentation using JIRA & Figma</li>
-                            <li>Developed comprehensive user interfaces from wireframes and visual specifications</li>
-                            <li>Implemented external app deep linking features for seamless user navigation</li>
-                            <li>Integrated Bank & Credit Card payment gateways using Trustly & Plaid Frameworks</li>
-                            <li>Configured CI/CD pipeline with FastLane for automated TestFlight deployment</li>
-                            <li>Conducted code reviews, unit testing, and integration testing</li>
-                            <li>Implemented monitoring using Splunk for production support</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">Swift 6</span>
-                            <span class="tech-badge">SwiftUI</span>
-                            <span class="tech-badge">MVVM + Coordinator</span>
-                            <span class="tech-badge">Combine</span>
-                            <span class="tech-badge">Trustly</span>
-                            <span class="tech-badge">Plaid</span>
-                            <span class="tech-badge">FastLane</span>
-                            <span class="tech-badge">XCTest</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-icon"><img src="icon-amerigas.png" alt="AmeriGas Cynch"></span>
-                        <h3>AmeriGas Cylinder - Enterprise App</h3>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">AmeriGas (March 2019 - March 2022)</p>
-                    </div>
-                    <div class="project-body">
-                        <p style="margin-bottom: 1rem; font-weight: 600;">Senior Mobile Application Analyst</p>
-                        <p style="margin-bottom: 1rem; font-style: italic;">Enterprise iOS application for propane service providers with iPad interface for order delivery management, scheduling, and customer support.</p>
-                        
-                        <div class="project-images">
-                            <img src="amerigas-1.png" alt="AmeriGas Cynch Login">
-                            <img src="amerigas-2.png" alt="AmeriGas Place Order">
-                            <img src="amerigas-3.png" alt="AmeriGas Orders List">
-                            <img src="amerigas-4.png" alt="AmeriGas Account Settings">
-                        </div>
-
-                        <ul>
-                            <li>Participated in full SDLC using Agile methodologies</li>
-                            <li>Developed iOS layouts from wireframes with integrated services</li>
-                            <li>Built common iOS Framework code for reusability</li>
-                            <li>Implemented Map and WebView modules with JSON-based web services</li>
-                            <li>Created multiple modules: Login, Routes, Trip details, Inventory, Order management, DVR, Map views</li>
-                            <li>Maintained compatibility with new iOS versions and addressed security vulnerabilities</li>
-                            <li>Conducted comprehensive unit and integration testing</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">Swift</span>
-                            <span class="tech-badge">UIKit</span>
-                            <span class="tech-badge">REST API</span>
-                            <span class="tech-badge">MapKit</span>
-                            <span class="tech-badge">AirWatch</span>
-                            <span class="tech-badge">TestFlight</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-icon">⚙️</span>
-                        <h3>AmeriGas QManager Framework</h3>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">AmeriGas (March 2019 - March 2022)</p>
-                    </div>
-                    <div class="project-body">
-                        <p style="margin-bottom: 1rem; font-weight: 600;">Senior Mobile Application Analyst - Framework Development</p>
-                        <p style="margin-bottom: 1rem; font-style: italic;">Custom iOS framework providing real-time status monitoring of app-service communications with intuitive UI for request/response management.</p>
-                        <ul>
-                            <li>Defined framework scope, functional structure, and features</li>
-                            <li>Designed full UI in SwiftUI with responsive data fetching</li>
-                            <li>Wrote clean, efficient, well-documented code</li>
-                            <li>Developed comprehensive test suites (Unit, Integration, UI tests)</li>
-                            <li>Ensured framework stability, performance, and correctness</li>
-                            <li>Created thorough API documentation and usage guides</li>
-                            <li>Managed codebase with version control and release processes</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">Swift</span>
-                            <span class="tech-badge">SwiftUI</span>
-                            <span class="tech-badge">Framework Development</span>
-                            <span class="tech-badge">XCTest</span>
-                            <span class="tech-badge">SwiftTesting</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-icon"><img src="icon-voicepro.png" alt="Voice Pro"></span>
-                        <h3>Voice Pro - Audio Recording & Editing</h3>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">Lakeba IT Solutions (Aug 2014 - Feb 2018)</p>
-                    </div>
-                    <div class="project-body">
-                        <p style="margin-bottom: 1rem; font-weight: 600;">Senior Mobile Application Developer</p>
-                        <p style="margin-bottom: 1rem; font-style: italic;">Professional-grade audio recording and editing app with comprehensive editing suite and real-time audio processing capabilities.</p>
-                        
-                        <div class="project-images">
-                            <img src="voicepro-1.png" alt="Voice Pro Recording Screen">
-                            <img src="voicepro-2.png" alt="Voice Pro Recording with Waveform">
-                            <img src="voicepro-3.png" alt="Voice Pro File List">
-                            <img src="voicepro-4.png" alt="Voice Pro Editing Tools">
-                            <img src="voicepro-5.png" alt="Voice Pro Settings">
-                        </div>
-
-                        <ul>
-                            <li>High-quality audio recording with professional output</li>
-                            <li>Developed recording, player, editor, and converter modules</li>
-                            <li>Implemented wave generator based on audio files</li>
-                            <li>Created audio file save/fetch functionality</li>
-                            <li>Built basic player with advanced editing features</li>
-                            <li>Integrated noise reduction and disturbance elimination</li>
-                            <li>Added background music insertion capabilities</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">Swift</span>
-                            <span class="tech-badge">AVFoundation</span>
-                            <span class="tech-badge">Core Audio</span>
-                            <span class="tech-badge">Audio Toolkit</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-icon"><img src="icon-musixxi.png" alt="Musixxi"></span>
-                        <h3>Musixxi Suite (Convert, Record, Edit)</h3>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">Lakeba IT Solutions (Aug 2014 - Feb 2018)</p>
-                    </div>
-                    <div class="project-body">
-                        <p style="margin-bottom: 1rem; font-weight: 600;">Senior Mobile Application Developer</p>
-                        <p style="margin-bottom: 1rem; font-style: italic;">Comprehensive audio processing suite with three specialized apps for converting, recording, and editing audio files.</p>
-                        
-                        <div class="project-images">
-                            <img src="musixxi-1.png" alt="Musixxi Convert File List">
-                            <img src="musixxi-2.png" alt="Musixxi Player Interface">
-                            <img src="musixxi-3.png" alt="Musixxi Audio Format Conversion">
-                            <img src="musixxi-4.png" alt="Musixxi File Info">
-                            <img src="musixxi-5.png" alt="Musixxi More Options">
-                        </div>
-
-                        <ul>
-                            <li><strong>Musixxi Convert:</strong> Integrated audio library with converter functionalities and complete UI/UX implementation</li>
-                            <li><strong>Musixxi Record:</strong> Basic recorder with local storage read/write capabilities</li>
-                            <li><strong>Musixxi Edit:</strong> Audio editing with wave editor and Audio ToolKit integration</li>
-                            <li>Compiled C/C++ files to generate custom audio libraries and frameworks</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">Swift</span>
-                            <span class="tech-badge">AVFoundation</span>
-                            <span class="tech-badge">Audio Framework</span>
-                            <span class="tech-badge">C/C++</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-icon"><img src="icon-fooddelivery.png" alt="Food Delivery"></span>
-                        <h3>Food Online Order & Delivery</h3>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">Sample Project - Learning Purpose</p>
-                    </div>
-                    <div class="project-body">
-                        <p style="margin-bottom: 1rem; font-weight: 600;">SwiftUI Food Delivery Application</p>
-                        <p style="margin-bottom: 1rem; font-style: italic;">A modern, feature-rich iOS food delivery application demonstrating SwiftUI capabilities with seamless user experience for browsing, ordering, and tracking food delivery.</p>
-                        
-                        <div class="project-images">
-                            <img src="fooddelivery-6.png" alt="Food Delivery Splash Screen">
-                            <img src="fooddelivery-1.png" alt="Food Delivery Home Screen">
-                            <img src="fooddelivery-5.png" alt="Food Delivery Restaurant Menu">
-                            <img src="fooddelivery-2.png" alt="Food Delivery Cart">
-                            <img src="fooddelivery-3.png" alt="Food Delivery Payment Method">
-                            <img src="fooddelivery-4.png" alt="Food Delivery Add Card">
-                        </div>
-
-                        <ul>
-                            <li>Complete authentication flow with email/phone verification and OTP</li>
-                            <li>Browse food by categories with advanced search functionality</li>
-                            <li>Restaurant listings with ratings, reviews, and detailed food customization</li>
-                            <li>Shopping cart management with favorites list</li>
-                            <li>Real-time order tracking with live map integration</li>
-                            <li>Multiple payment methods and address management</li>
-                            <li>MVVM + Coordinator architecture pattern</li>
-                            <li>Modern UI with smooth animations and responsive layouts</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">SwiftUI</span>
-                            <span class="tech-badge">MVVM</span>
-                            <span class="tech-badge">Coordinator Pattern</span>
-                            <span class="tech-badge">Combine</span>
-                            <span class="tech-badge">MapKit</span>
-                            <span class="tech-badge">Async/Await</span>
-                        </div>
-                        <div style="margin-top: 1rem;">
-                            <a href="https://github.com/RajendranEshwaran/FoodOnlineOrderDelivery" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem;">
-                                <span>💻</span> View on GitHub
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-icon"><img src="icon-expensestracker.png" alt="Expenses Tracker"></span>
-                        <h3>Expenses Tracker</h3>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">Sample Project - Learning Purpose</p>
-                    </div>
-                    <div class="project-body">
-                        <p style="margin-bottom: 1rem; font-weight: 600;">Personal Finance Management App</p>
-                        <p style="margin-bottom: 1rem; font-style: italic;">A simple yet powerful expense tracker application designed to help users monitor and manage personal finances with intuitive interface and data visualization.</p>
-                        
-                        <div class="project-images">
-                            <img src="expensestracker-1.png" alt="Expenses Tracker Splash Screen">
-                            <img src="expensestracker-2.png" alt="Expenses Tracker Home">
-                            <img src="expensestracker-3.png" alt="Expenses Tracker Statistics">
-                            <img src="expensestracker-4.png" alt="Expenses Tracker Wallet">
-                            <img src="expensestracker-5.png" alt="Expenses Tracker Transactions">
-                        </div>
-
-                        <ul>
-                            <li>Add and track expenses with description, amount, and date</li>
-                            <li>Categorize spending into custom categories (Food, Transportation, Groceries)</li>
-                            <li>Visualize spending habits with graphical charts and monthly summaries</li>
-                            <li>Filter and search transactions by date, category, or amount</li>
-                            <li>Chart view and analysis for easy understanding of spending patterns</li>
-                            <li>Wallet feature for monthly budget management</li>
-                            <li>Data persistence for accessing expenses later</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">SwiftUI</span>
-                            <span class="tech-badge">Charts</span>
-                            <span class="tech-badge">Core Data</span>
-                            <span class="tech-badge">Data Visualization</span>
-                        </div>
-                        <div style="margin-top: 1rem;">
-                            <a href="https://github.com/RajendranEshwaran/ExpansesTracker" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem;">
-                                <span>💻</span> View on GitHub
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-icon">💰</span>
-                        <h3>Super Wallets</h3>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">Personal Project - 2025</p>
-                    </div>
-                    <div class="project-body">
-                        <p style="margin-bottom: 1rem; font-weight: 600;">React Native Developer</p>
-                        <p style="margin-bottom: 1rem; font-style: italic;">A comprehensive digital wallet and financial management application built with React Native, featuring card management, expense tracking, analytics, and money transfer capabilities.</p>
-                        
-                        <div class="project-images">
-                            <img src="superwallet-1.png" alt="Super Wallets Home">
-                            <img src="superwallet-2.png" alt="Super Wallets Card Details">
-                            <img src="superwallet-3.png" alt="Super Wallets Settings">
-                            <img src="superwallet-4.png" alt="Super Wallets Add Card">
-                            <img src="superwallet-5.png" alt="Super Wallets Analytics Income">
-                            <img src="superwallet-6.png" alt="Super Wallets Analytics Expenses">
-                        </div>
-
-                        <ul>
-                            <li>Digital wallet management with multiple card support (Visa, Mastercard, etc.)</li>
-                            <li>Real-time balance tracking and financial overview dashboard</li>
-                            <li>Expense categorization with visual icons (Groceries, Transport, Dining, Shopping)</li>
-                            <li>Quick money transfer to saved contacts with user profiles</li>
-                            <li>Comprehensive financial analytics with Income/Expenses visualization</li>
-                            <li>Interactive charts with Day/Week/Month/Year filtering options</li>
-                            <li>Card details management with limit and available credit tracking</li>
-                            <li>Profile settings, security, notifications, and support features</li>
-                            <li>Modern UI/UX with smooth animations and tab navigation</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">React Native 0.82.1</span>
-                            <span class="tech-badge">React 19.1.1</span>
-                            <span class="tech-badge">TypeScript</span>
-                            <span class="tech-badge">Navigation</span>
-                            <span class="tech-badge">Charts</span>
-                            <span class="tech-badge">Financial Analytics</span>
-                        </div>
-                        <div style="margin-top: 1rem;">
-                            <a href="https://github.com/RajendranEshwaran/SuperWallets" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem;">
-                                <span>💻</span> View on GitHub
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-icon"><img src="icon-ultramobile.png" alt="Ultra Mobile"></span>
-                        <h3>Ultra Mobile App Clone</h3>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">Personal Project - 2025</p>
-                    </div>
-                    <div class="project-body">
-                        <p style="margin-bottom: 1rem; font-weight: 600;">Prepaid Wireless Management Demo</p>
-                        <p style="margin-bottom: 1rem; font-style: italic;">Demo/sample clone project of Ultra Mobile app for educational purposes, demonstrating wireless plan management and features implementation.</p>
-                        
-                        <div class="project-images">
-                            <img src="ultramobile-1.png" alt="Ultra Mobile Welcome Screen">
-                            <img src="ultramobile-2.png" alt="Ultra Mobile Login">
-                        </div>
-
-                        <ul>
-                            <li>Initial view root map setup using Coordinator and CoordinatorView</li>
-                            <li>Designing modern UI with custom reusable components</li>
-                            <li>Implementing user interface integrations</li>
-                            <li>Creating Model and ViewModel for API and UserData interactions</li>
-                            <li>REST API data fetching and storing with ViewModel manager</li>
-                            <li>Comprehensive testing with UnitTest and UITest validation</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">SwiftUI</span>
-                            <span class="tech-badge">Coordinator Pattern</span>
-                            <span class="tech-badge">REST API</span>
-                            <span class="tech-badge">MVVM</span>
-                            <span class="tech-badge">Unit Testing</span>
-                        </div>
-                        <div style="margin-top: 1rem;">
-                            <a href="https://github.com/RajendranEshwaran/UltraMobileApp" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem;">
-                                <span>💻</span> View on GitHub
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-icon">🎮</span>
-                        <h3>Game Development Portfolio</h3>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">Multiple Companies (2011 - 2014)</p>
-                    </div>
-                    <div class="project-body">
-                        <p style="margin-bottom: 1rem; font-weight: 600;">Game Developer - iOS & Android</p>
-                        <p style="margin-bottom: 1rem; font-style: italic;">Developed multiple successful mobile games with advanced gameplay mechanics, physics systems, and monetization features.</p>
-                        <ul>
-                            <li><strong>Draco the Dragon:</strong> Player functionalities, power-ups, level generator, audio manager, leaderboard, achievements</li>
-                            <li><strong>Rogue Town:</strong> Platform mechanics, player/enemy controllers, collision detection, score management</li>
-                            <li><strong>Freaky Flipster:</strong> Physics mechanism, level design, in-app purchases, audio controller</li>
-                            <li><strong>Get Out of My Island:</strong> Audio manager, in-app purchases, Game Center integration</li>
-                            <li><strong>Multiple Titles:</strong> Furries, Kool2Bkind, T-Bone Jackson, Techno Kitten</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">Cocos2D</span>
-                            <span class="tech-badge">SpriteKit</span>
-                            <span class="tech-badge">SceneKit</span>
-                            <span class="tech-badge">Unity</span>
-                            <span class="tech-badge">Game Center</span>
-                            <span class="tech-badge">In-App Purchase</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-icon">📱</span>
-                        <h3>Additional iOS Applications</h3>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">Lakeba IT Solutions (Aug 2014 - Feb 2018)</p>
-                    </div>
-                    <div class="project-body">
-                        <p style="margin-bottom: 1rem; font-weight: 600;">Senior Mobile Application Developer</p>
-                        <ul>
-                            <li><strong>Envi - Detail on Demand:</strong> Location tracker, map router, payment gateway, requesting module</li>
-                            <li><strong>Consensus - Agree Quickly:</strong> UI design and web service integration</li>
-                            <li><strong>Trivia Pic NSW:</strong> Registration, login, location tracking, complete functionality development</li>
-                            <li><strong>Crowded Mirror:</strong> People fetching/connecting, location tracking, map view</li>
-                            <li><strong>NSW Seniors Card:</strong> Map implementation, location services, popup controllers</li>
-                            <li><strong>KitKat Video Player:</strong> 360° video playback, UI design, video state management</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">Swift</span>
-                            <span class="tech-badge">MapKit</span>
-                            <span class="tech-badge">Core Location</span>
-                            <span class="tech-badge">AVPlayer</span>
-                            <span class="tech-badge">Payment Integration</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-top"><h3>Senior iPhone Developer <span class="at">· Trikut Info Service · Ru Information Technologies</span></h3><span class="tl-date">Sep 2013 – Jul 2014</span></div>
+          <p>Video and audio call management (Omni Collaboration); iOS games Furries and Kool2Bkind with in-app purchases, ads and App Store submission.</p>
+          <div class="tags"><span class="tag">Objective-C</span><span class="tag">Games</span><span class="tag">IAP</span></div>
         </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2>Let's Connect</h2>
-            <p class="section-subtitle">Open to new opportunities and collaborations</p>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <a href="/cdn-cgi/l/email-protection#0a786b606f646e786b646f79627d6b786b64383a3b3a4a6d676b636624696567">
-                        <span>📧</span>
-                        <span><span class="__cf_email__" data-cfemail="91e3f0fbf4fff5e3f0fff4e2f9e6f0e3f0ffa3a1a0a1d1f6fcf0f8fdbff2fefc">[email&#160;protected]</span></span>
-                    </a>
-                </div>
-                <div class="contact-item">
-                    <a href="https://linkedin.com/in/rajendraneshwaran" target="_blank">
-                        <span>💼</span>
-                        <span>LinkedIn Profile</span>
-                    </a>
-                </div>
-                <div class="contact-item">
-                    <a href="https://github.com/rajendraneshwaran" target="_blank">
-                        <span>💻</span>
-                        <span>GitHub Profile</span>
-                    </a>
-                </div>
-            </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-top"><h3>iPhone Developer <span class="at">· Vapssky Technologies (now Buddies Infotech)</span></h3><span class="tl-date">Mar 2011 – Sep 2013</span></div>
+          <p>Utility apps (Smart Alarm, Globe Tipper, Unit Converter) and games (Draco the Dragon, Rogue Town, Freaky Flipster and more) with physics and monetisation.</p>
+          <div class="tags"><span class="tag">Objective-C</span><span class="tag">Cocos2D</span><span class="tag">SpriteKit</span></div>
         </div>
-    </section>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-top"><h3>Junior Game Developer <span class="at">· Sun &amp; Xbots Technologies</span></h3><span class="tl-date">Jun 2010 – Mar 2011</span></div>
+          <p>Browser-based online games; the start of a mobile development career.</p>
+          <div class="tags"><span class="tag">Game Development</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2025 Rajendran Eshwaran. All rights reserved.</p>
-        <p style="margin-top: 0.5rem; opacity: 0.8;">Built with passion for excellence in iOS development</p>
-    </footer>
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Portfolio</span>
+      <h2>Featured projects</h2>
+      <p>Real-world apps and personal builds. Click any screenshot to enlarge.</p>
+    </div>
+    <div class="filters" role="tablist">
+      <button class="filter active" data-f="all">All</button>
+      <button class="filter" data-f="professional">Professional</button>
+      <button class="filter" data-f="personal">Personal Projects</button>
+      <button class="filter" data-f="games">Games</button>
+    </div>
+    <div class="projects">
+      <article class="project reveal" data-cat="professional">
+        <header class="project-head">
+          <div class="project-icon"><img src="icon-moneygram.png" alt="MoneyGram Money Transfer &amp; Wallet App icon"></div>
+          <div>
+            <span class="badge badge-professional">Professional</span>
+            <h3>MoneyGram Money Transfer &amp; Wallet App</h3>
+            <p class="meta">MoneyGram International · Apr 2022 – Apr 2026</p>
+          </div>
+        </header>
+        <p class="role">iOS Tech Lead <span class="at">· MoneyGram International</span></p>
+        <p class="summary">Global peer-to-peer money transfer and wallet app. Led a modular Swift 6 codebase delivering secure fintech features to customers worldwide.</p>
+        <div class="gallery" data-gallery="0"><button class="shot" data-g="0" data-i="0" aria-label="Open screenshot: Plus Rewards"><img src="moneygram-1.png" alt="MoneyGram Money Transfer &amp; Wallet App – Plus Rewards" loading="lazy"></button><button class="shot" data-g="0" data-i="1" aria-label="Open screenshot: Location Finder"><img src="moneygram-2.png" alt="MoneyGram Money Transfer &amp; Wallet App – Location Finder" loading="lazy"></button><button class="shot" data-g="0" data-i="2" aria-label="Open screenshot: Send Money"><img src="moneygram-3.png" alt="MoneyGram Money Transfer &amp; Wallet App – Send Money" loading="lazy"></button><button class="shot" data-g="0" data-i="3" aria-label="Open screenshot: Countries"><img src="moneygram-4.png" alt="MoneyGram Money Transfer &amp; Wallet App – Countries" loading="lazy"></button><button class="shot" data-g="0" data-i="4" aria-label="Open screenshot: Apple Pay"><img src="moneygram-5.png" alt="MoneyGram Money Transfer &amp; Wallet App – Apple Pay" loading="lazy"></button></div>
+        <details class="highlights" open>
+          <summary>Key highlights</summary>
+          <ul><li>Led architecture of a modular iOS app with Swift 6, SwiftUI, UIKit, MVVM-C and Clean Architecture</li><li>Implemented OCR-based identity document scanning for KYC verification during onboarding</li><li>Contributed to fraud detection workflows in Send and Receive Money flows</li><li>Integrated an in-app chatbot for conversational customer support</li><li>Delivered account aliases and Send & Receive Money enhancements</li><li>Led bank and card payment integration with Trustly and Plaid</li><li>Owned CI/CD with Fastlane and TestFlight; implemented Universal Links deep linking</li><li>Set coding standards, led code reviews and mentored engineers; production monitoring with Splunk</li></ul>
+        </details>
+        <div class="tags"><span class="tag">Swift 6</span><span class="tag">SwiftUI</span><span class="tag">MVVM-C</span><span class="tag">Clean Architecture</span><span class="tag">OCR / KYC</span><span class="tag">Trustly</span><span class="tag">Plaid</span><span class="tag">Combine</span><span class="tag">Fastlane</span><span class="tag">XCTest</span></div>
+        
+      </article>
+      <article class="project reveal" data-cat="professional">
+        <header class="project-head">
+          <div class="project-icon"><img src="icon-amerigas.png" alt="AmeriGas Cylinder – Enterprise App icon"></div>
+          <div>
+            <span class="badge badge-professional">Professional</span>
+            <h3>AmeriGas Cylinder – Enterprise App</h3>
+            <p class="meta">AmeriGas · Mar 2019 – Mar 2022</p>
+          </div>
+        </header>
+        <p class="role">Senior Mobile Application Analyst <span class="at">· AmeriGas</span></p>
+        <p class="summary">Enterprise iPad app used by field drivers to manage propane cylinder delivery and pickup orders, scheduling and receipt printing.</p>
+        <div class="gallery" data-gallery="1"><button class="shot" data-g="1" data-i="0" aria-label="Open screenshot: Login"><img src="amerigas-1.png" alt="AmeriGas Cylinder – Login" loading="lazy"></button><button class="shot" data-g="1" data-i="1" aria-label="Open screenshot: Place Order"><img src="amerigas-2.png" alt="AmeriGas Cylinder – Place Order" loading="lazy"></button><button class="shot" data-g="1" data-i="2" aria-label="Open screenshot: Orders List"><img src="amerigas-3.png" alt="AmeriGas Cylinder – Orders List" loading="lazy"></button><button class="shot" data-g="1" data-i="3" aria-label="Open screenshot: Account Settings"><img src="amerigas-4.png" alt="AmeriGas Cylinder – Account Settings" loading="lazy"></button></div>
+        <details class="highlights" open>
+          <summary>Key highlights</summary>
+          <ul><li>Full SDLC in Agile, from wireframes to production</li><li>Built shared iOS framework code for reuse across modules</li><li>Map, route, trip, inventory, order and DVR modules with JSON web services</li><li>Kept compatibility with new iOS releases and resolved security vulnerabilities</li><li>Unit, integration and UI testing across modules</li></ul>
+        </details>
+        <div class="tags"><span class="tag">Swift</span><span class="tag">UIKit</span><span class="tag">REST API</span><span class="tag">MapKit</span><span class="tag">AirWatch</span><span class="tag">TestFlight</span></div>
+        
+      </article>
+      <article class="project reveal" data-cat="professional">
+        <header class="project-head">
+          <div class="project-icon"><span>⚙️</span></div>
+          <div>
+            <span class="badge badge-professional">Professional</span>
+            <h3>AmeriGas QManager Framework</h3>
+            <p class="meta">AmeriGas · Mar 2019 – Mar 2022</p>
+          </div>
+        </header>
+        <p class="role">Framework Development <span class="at">· AmeriGas</span></p>
+        <p class="summary">Internal iOS framework that surfaces request and response status between the app and backend services, letting users view and resend failed requests.</p>
+        
+        <details class="highlights" open>
+          <summary>Key highlights</summary>
+          <ul><li>Defined framework scope, structure and features</li><li>Designed the full UI in SwiftUI with responsive data fetching</li><li>Unit, integration and UI test suites</li><li>Authored API references and usage guides for consuming teams</li><li>Owned versioning and release distribution</li></ul>
+        </details>
+        <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Framework Development</span><span class="tag">XCTest</span><span class="tag">Swift Testing</span></div>
+        
+      </article>
+      <article class="project reveal" data-cat="professional">
+        <header class="project-head">
+          <div class="project-icon"><img src="icon-voicepro.png" alt="Voice Pro – Audio Recording &amp; Editing icon"></div>
+          <div>
+            <span class="badge badge-professional">Professional</span>
+            <h3>Voice Pro – Audio Recording &amp; Editing</h3>
+            <p class="meta">Lakeba IT Solutions · Aug 2014 – Feb 2018</p>
+          </div>
+        </header>
+        <p class="role">Senior Mobile Application Developer <span class="at">· Lakeba IT Solutions</span></p>
+        <p class="summary">Professional-grade audio recording and editing app with a full editing suite and real-time audio processing.</p>
+        <div class="gallery" data-gallery="3"><button class="shot" data-g="3" data-i="0" aria-label="Open screenshot: Recording Screen"><img src="voicepro-1.png" alt="Voice Pro – Recording Screen" loading="lazy"></button><button class="shot" data-g="3" data-i="1" aria-label="Open screenshot: Recording with Waveform"><img src="voicepro-2.png" alt="Voice Pro – Recording with Waveform" loading="lazy"></button><button class="shot" data-g="3" data-i="2" aria-label="Open screenshot: File List"><img src="voicepro-3.png" alt="Voice Pro – File List" loading="lazy"></button><button class="shot" data-g="3" data-i="3" aria-label="Open screenshot: Editing Tools"><img src="voicepro-4.png" alt="Voice Pro – Editing Tools" loading="lazy"></button><button class="shot" data-g="3" data-i="4" aria-label="Open screenshot: Settings"><img src="voicepro-5.png" alt="Voice Pro – Settings" loading="lazy"></button></div>
+        <details class="highlights" open>
+          <summary>Key highlights</summary>
+          <ul><li>Recording, player, editor and converter modules</li><li>Waveform generation from audio files</li><li>Noise reduction and background music insertion</li><li>Audio file save and fetch</li></ul>
+        </details>
+        <div class="tags"><span class="tag">Swift</span><span class="tag">AVFoundation</span><span class="tag">Core Audio</span><span class="tag">Audio Toolkit</span></div>
+        <a class="card-link" href="https://itunes.apple.com/us/app/voice-pro/id1096114100?mt=8" target="_blank" rel="noopener">View on App Store →</a>
+      </article>
+      <article class="project reveal" data-cat="professional">
+        <header class="project-head">
+          <div class="project-icon"><img src="icon-musixxi.png" alt="Musixxi Suite (Convert, Record, Edit) icon"></div>
+          <div>
+            <span class="badge badge-professional">Professional</span>
+            <h3>Musixxi Suite (Convert, Record, Edit)</h3>
+            <p class="meta">Lakeba IT Solutions · Aug 2014 – Feb 2018</p>
+          </div>
+        </header>
+        <p class="role">Senior Mobile Application Developer <span class="at">· Lakeba IT Solutions</span></p>
+        <p class="summary">Audio processing suite of three specialised apps for converting, recording and editing audio files.</p>
+        <div class="gallery" data-gallery="4"><button class="shot" data-g="4" data-i="0" aria-label="Open screenshot: Convert File List"><img src="musixxi-1.png" alt="Musixxi Suite – Convert File List" loading="lazy"></button><button class="shot" data-g="4" data-i="1" aria-label="Open screenshot: Player Interface"><img src="musixxi-2.png" alt="Musixxi Suite – Player Interface" loading="lazy"></button><button class="shot" data-g="4" data-i="2" aria-label="Open screenshot: Audio Format Conversion"><img src="musixxi-3.png" alt="Musixxi Suite – Audio Format Conversion" loading="lazy"></button><button class="shot" data-g="4" data-i="3" aria-label="Open screenshot: File Info"><img src="musixxi-4.png" alt="Musixxi Suite – File Info" loading="lazy"></button><button class="shot" data-g="4" data-i="4" aria-label="Open screenshot: More Options"><img src="musixxi-5.png" alt="Musixxi Suite – More Options" loading="lazy"></button></div>
+        <details class="highlights" open>
+          <summary>Key highlights</summary>
+          <ul><li><b>Convert:</b> integrated audio library with converter features and full UI/UX</li><li><b>Record:</b> recorder with local storage read/write</li><li><b>Edit:</b> wave editor with Audio ToolKit integration</li><li>Compiled native C/C++ sources into custom audio libraries and frameworks</li></ul>
+        </details>
+        <div class="tags"><span class="tag">Swift</span><span class="tag">AVFoundation</span><span class="tag">Audio Framework</span><span class="tag">C/C++</span></div>
+        <a class="card-link" href="https://apps.apple.com/au/app/musixxi-convert/id1184178211" target="_blank" rel="noopener">View on App Store →</a>
+      </article>
+      <article class="project reveal" data-cat="personal">
+        <header class="project-head">
+          <div class="project-icon"><img src="icon-fooddelivery.png" alt="Food Online Order &amp; Delivery icon"></div>
+          <div>
+            <span class="badge badge-personal">Personal Project</span>
+            <h3>Food Online Order &amp; Delivery</h3>
+            <p class="meta">Personal Project · SwiftUI</p>
+          </div>
+        </header>
+        <p class="role">SwiftUI Food Delivery Application</p>
+        <p class="summary">Modern iOS food delivery app showing SwiftUI end to end: browsing, ordering and live delivery tracking.</p>
+        <div class="gallery" data-gallery="5"><button class="shot" data-g="5" data-i="0" aria-label="Open screenshot: Splash Screen"><img src="fooddelivery-6.png" alt="Food Online Order &amp; Delivery – Splash Screen" loading="lazy"></button><button class="shot" data-g="5" data-i="1" aria-label="Open screenshot: Home Screen"><img src="fooddelivery-1.png" alt="Food Online Order &amp; Delivery – Home Screen" loading="lazy"></button><button class="shot" data-g="5" data-i="2" aria-label="Open screenshot: Restaurant Menu"><img src="fooddelivery-5.png" alt="Food Online Order &amp; Delivery – Restaurant Menu" loading="lazy"></button><button class="shot" data-g="5" data-i="3" aria-label="Open screenshot: Cart"><img src="fooddelivery-2.png" alt="Food Online Order &amp; Delivery – Cart" loading="lazy"></button><button class="shot" data-g="5" data-i="4" aria-label="Open screenshot: Payment Method"><img src="fooddelivery-3.png" alt="Food Online Order &amp; Delivery – Payment Method" loading="lazy"></button><button class="shot" data-g="5" data-i="5" aria-label="Open screenshot: Add Card"><img src="fooddelivery-4.png" alt="Food Online Order &amp; Delivery – Add Card" loading="lazy"></button></div>
+        <details class="highlights" open>
+          <summary>Key highlights</summary>
+          <ul><li>Authentication with email/phone verification and OTP</li><li>Category browsing with advanced search</li><li>Restaurant listings, ratings and food customisation</li><li>Cart and favourites management</li><li>Real-time order tracking on a live map</li><li>Multiple payment methods and address management</li><li>MVVM + Coordinator architecture</li></ul>
+        </details>
+        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">MVVM</span><span class="tag">Coordinator</span><span class="tag">Combine</span><span class="tag">MapKit</span><span class="tag">async/await</span></div>
+        <a class="card-link" href="https://github.com/RajendranEshwaran/FoodOnlineOrderDelivery" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="project reveal" data-cat="personal">
+        <header class="project-head">
+          <div class="project-icon"><img src="icon-expensestracker.png" alt="Expenses Tracker icon"></div>
+          <div>
+            <span class="badge badge-personal">Personal Project</span>
+            <h3>Expenses Tracker</h3>
+            <p class="meta">Personal Project · SwiftUI</p>
+          </div>
+        </header>
+        <p class="role">Personal Finance Management App</p>
+        <p class="summary">Expense tracker that helps users monitor spending with categories, charts and monthly budgets.</p>
+        <div class="gallery" data-gallery="6"><button class="shot" data-g="6" data-i="0" aria-label="Open screenshot: Splash Screen"><img src="expensestracker-1.png" alt="Expenses Tracker – Splash Screen" loading="lazy"></button><button class="shot" data-g="6" data-i="1" aria-label="Open screenshot: Home"><img src="expensestracker-2.png" alt="Expenses Tracker – Home" loading="lazy"></button><button class="shot" data-g="6" data-i="2" aria-label="Open screenshot: Statistics"><img src="expensestracker-3.png" alt="Expenses Tracker – Statistics" loading="lazy"></button><button class="shot" data-g="6" data-i="3" aria-label="Open screenshot: Wallet"><img src="expensestracker-4.png" alt="Expenses Tracker – Wallet" loading="lazy"></button><button class="shot" data-g="6" data-i="4" aria-label="Open screenshot: Transactions"><img src="expensestracker-5.png" alt="Expenses Tracker – Transactions" loading="lazy"></button></div>
+        <details class="highlights" open>
+          <summary>Key highlights</summary>
+          <ul><li>Add and track expenses with description, amount and date</li><li>Custom categories (Food, Transport, Groceries)</li><li>Charts and monthly summaries of spending habits</li><li>Filter and search by date, category or amount</li><li>Wallet for monthly budget management</li><li>Core Data persistence</li></ul>
+        </details>
+        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Swift Charts</span><span class="tag">Core Data</span><span class="tag">Data Visualization</span></div>
+        <a class="card-link" href="https://github.com/RajendranEshwaran/ExpansesTracker" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="project reveal" data-cat="personal">
+        <header class="project-head">
+          <div class="project-icon"><span>💰</span></div>
+          <div>
+            <span class="badge badge-personal">Personal Project</span>
+            <h3>Super Wallets</h3>
+            <p class="meta">Personal Project · 2025</p>
+          </div>
+        </header>
+        <p class="role">React Native Digital Wallet</p>
+        <p class="summary">Digital wallet and financial management app in React Native with card management, analytics and money transfer.</p>
+        <div class="gallery" data-gallery="7"><button class="shot" data-g="7" data-i="0" aria-label="Open screenshot: Home"><img src="superwallet-1.png" alt="Super Wallets – Home" loading="lazy"></button><button class="shot" data-g="7" data-i="1" aria-label="Open screenshot: Card Details"><img src="superwallet-2.png" alt="Super Wallets – Card Details" loading="lazy"></button><button class="shot" data-g="7" data-i="2" aria-label="Open screenshot: Settings"><img src="superwallet-3.png" alt="Super Wallets – Settings" loading="lazy"></button><button class="shot" data-g="7" data-i="3" aria-label="Open screenshot: Add Card"><img src="superwallet-4.png" alt="Super Wallets – Add Card" loading="lazy"></button><button class="shot" data-g="7" data-i="4" aria-label="Open screenshot: Analytics Income"><img src="superwallet-5.png" alt="Super Wallets – Analytics Income" loading="lazy"></button><button class="shot" data-g="7" data-i="5" aria-label="Open screenshot: Analytics Expenses"><img src="superwallet-6.png" alt="Super Wallets – Analytics Expenses" loading="lazy"></button></div>
+        <details class="highlights" open>
+          <summary>Key highlights</summary>
+          <ul><li>Multiple card support (Visa, Mastercard) with limits and available credit</li><li>Real-time balance and financial dashboard</li><li>Expense categorisation with visual icons</li><li>Quick money transfer to saved contacts</li><li>Income/Expense analytics with Day/Week/Month/Year filters</li><li>Profile, security and notification settings</li></ul>
+        </details>
+        <div class="tags"><span class="tag">React Native</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Navigation</span><span class="tag">Charts</span></div>
+        <a class="card-link" href="https://github.com/RajendranEshwaran/SuperWallets" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="project reveal" data-cat="personal">
+        <header class="project-head">
+          <div class="project-icon"><img src="icon-ultramobile.png" alt="Ultra Mobile App Clone icon"></div>
+          <div>
+            <span class="badge badge-personal">Personal Project</span>
+            <h3>Ultra Mobile App Clone</h3>
+            <p class="meta">Personal Project · 2025</p>
+          </div>
+        </header>
+        <p class="role">Prepaid Wireless Management Demo</p>
+        <p class="summary">Educational clone of the Ultra Mobile app demonstrating wireless plan management with Coordinator-based navigation.</p>
+        <div class="gallery" data-gallery="8"><button class="shot" data-g="8" data-i="0" aria-label="Open screenshot: Welcome Screen"><img src="ultramobile-1.png" alt="Ultra Mobile App Clone – Welcome Screen" loading="lazy"></button><button class="shot" data-g="8" data-i="1" aria-label="Open screenshot: Login"><img src="ultramobile-2.png" alt="Ultra Mobile App Clone – Login" loading="lazy"></button></div>
+        <details class="highlights" open>
+          <summary>Key highlights</summary>
+          <ul><li>Root navigation with Coordinator and CoordinatorView</li><li>Reusable custom UI components</li><li>Models and ViewModels for API and user data</li><li>REST API fetching and storage via a ViewModel manager</li><li>Unit and UI tests</li></ul>
+        </details>
+        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Coordinator</span><span class="tag">MVVM</span><span class="tag">REST API</span><span class="tag">Unit Testing</span></div>
+        <a class="card-link" href="https://github.com/RajendranEshwaran/UltraMobileApp" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="project reveal" data-cat="games">
+        <header class="project-head">
+          <div class="project-icon"><span>🎮</span></div>
+          <div>
+            <span class="badge badge-games">Games</span>
+            <h3>Game Development Portfolio</h3>
+            <p class="meta">Multiple Companies · 2010 – 2014</p>
+          </div>
+        </header>
+        <p class="role">Game Developer – iOS &amp; Android</p>
+        <p class="summary">Mobile games with gameplay mechanics, physics systems and monetisation.</p>
+        
+        <details class="highlights" open>
+          <summary>Key highlights</summary>
+          <ul><li><b>Draco the Dragon:</b> power-ups, level generator, audio manager, leaderboards, achievements</li><li><b>Rogue Town:</b> platform mechanics, player/enemy controllers, collision detection</li><li><b>Freaky Flipster:</b> physics, level design, in-app purchases</li><li><b>Get Out of My Island:</b> audio manager, in-app purchases, Game Center</li><li><b>Also:</b> Furries, Kool2Bkind, T-Bone Jackson, Techno Kitten</li></ul>
+        </details>
+        <div class="tags"><span class="tag">Cocos2D</span><span class="tag">SpriteKit</span><span class="tag">SceneKit</span><span class="tag">Unity</span><span class="tag">Game Center</span><span class="tag">In-App Purchase</span></div>
+        
+      </article>
+      <article class="project reveal" data-cat="professional">
+        <header class="project-head">
+          <div class="project-icon"><span>📱</span></div>
+          <div>
+            <span class="badge badge-professional">Professional</span>
+            <h3>Additional iOS Applications</h3>
+            <p class="meta">Lakeba IT Solutions · Aug 2014 – Feb 2018</p>
+          </div>
+        </header>
+        <p class="role">Senior Mobile Application Developer <span class="at">· Lakeba IT Solutions</span></p>
+        <p class="summary">Location, media and payment-driven consumer apps published on the App Store.</p>
+        
+        <details class="highlights" open>
+          <summary>Key highlights</summary>
+          <ul><li><b>Envi – Detail on Demand:</b> location tracker, map routing, payment gateway</li><li><b>Consensus – Agree Quickly:</b> UI design and web service integration</li><li><b>Trivia Pic NSW:</b> registration, login, location tracking</li><li><b>Crowded Mirror:</b> people discovery, location tracking, map view</li><li><b>NSW Seniors Card:</b> maps, location services, popup controllers</li><li><b>KitKat Video Player:</b> 360° video playback and video state management</li></ul>
+        </details>
+        <div class="tags"><span class="tag">Swift</span><span class="tag">MapKit</span><span class="tag">Core Location</span><span class="tag">AVPlayer</span><span class="tag">Payment Integration</span></div>
+        
+      </article>
+    </div>
+  </div>
+</section>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+<section id="contact-wrap">
+  <div class="wrap">
+    <div class="contact" id="contact">
+      <div>
+        <span class="kicker" style="color:#fff;opacity:.85">Contact</span>
+        <h2>Let's build something great</h2>
+        <p>Open to Senior iOS Engineer, iOS (AI/ML) and On-Device AI roles. I'm happy to talk about how I can help your team ship secure, intelligent mobile experiences.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:rajendraneshwaran2010@gmail.com">📧 rajendraneshwaran2010@gmail.com</a>
+        <a href="https://linkedin.com/in/rajendraneshwaran" target="_blank" rel="noopener">💼 LinkedIn Profile</a>
+        <a href="https://github.com/rajendraneshwaran" target="_blank" rel="noopener">💻 GitHub Profile</a>
+        <a href="Rajendran_Eshwaran_Senior_iOS_OnDevice_AI_Resume.pdf" target="_blank" rel="noopener">📄 Download Resume (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Add animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            roo
+<footer>© <span id="yr"></span> Rajendran Eshwaran · Senior iOS Engineer · On-Device AI &amp; Machine Learning</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<script>
+const GALLERIES = {"0": [["moneygram-1.png", "MoneyGram Money Transfer & Wallet App \u2013 Plus Rewards"], ["moneygram-2.png", "MoneyGram Money Transfer & Wallet App \u2013 Location Finder"], ["moneygram-3.png", "MoneyGram Money Transfer & Wallet App \u2013 Send Money"], ["moneygram-4.png", "MoneyGram Money Transfer & Wallet App \u2013 Countries"], ["moneygram-5.png", "MoneyGram Money Transfer & Wallet App \u2013 Apple Pay"]], "1": [["amerigas-1.png", "AmeriGas Cylinder \u2013 Login"], ["amerigas-2.png", "AmeriGas Cylinder \u2013 Place Order"], ["amerigas-3.png", "AmeriGas Cylinder \u2013 Orders List"], ["amerigas-4.png", "AmeriGas Cylinder \u2013 Account Settings"]], "3": [["voicepro-1.png", "Voice Pro \u2013 Recording Screen"], ["voicepro-2.png", "Voice Pro \u2013 Recording with Waveform"], ["voicepro-3.png", "Voice Pro \u2013 File List"], ["voicepro-4.png", "Voice Pro \u2013 Editing Tools"], ["voicepro-5.png", "Voice Pro \u2013 Settings"]], "4": [["musixxi-1.png", "Musixxi Suite \u2013 Convert File List"], ["musixxi-2.png", "Musixxi Suite \u2013 Player Interface"], ["musixxi-3.png", "Musixxi Suite \u2013 Audio Format Conversion"], ["musixxi-4.png", "Musixxi Suite \u2013 File Info"], ["musixxi-5.png", "Musixxi Suite \u2013 More Options"]], "5": [["fooddelivery-6.png", "Food Online Order & Delivery \u2013 Splash Screen"], ["fooddelivery-1.png", "Food Online Order & Delivery \u2013 Home Screen"], ["fooddelivery-5.png", "Food Online Order & Delivery \u2013 Restaurant Menu"], ["fooddelivery-2.png", "Food Online Order & Delivery \u2013 Cart"], ["fooddelivery-3.png", "Food Online Order & Delivery \u2013 Payment Method"], ["fooddelivery-4.png", "Food Online Order & Delivery \u2013 Add Card"]], "6": [["expensestracker-1.png", "Expenses Tracker \u2013 Splash Screen"], ["expensestracker-2.png", "Expenses Tracker \u2013 Home"], ["expensestracker-3.png", "Expenses Tracker \u2013 Statistics"], ["expensestracker-4.png", "Expenses Tracker \u2013 Wallet"], ["expensestracker-5.png", "Expenses Tracker \u2013 Transactions"]], "7": [["superwallet-1.png", "Super Wallets \u2013 Home"], ["superwallet-2.png", "Super Wallets \u2013 Card Details"], ["superwallet-3.png", "Super Wallets \u2013 Settings"], ["superwallet-4.png", "Super Wallets \u2013 Add Card"], ["superwallet-5.png", "Super Wallets \u2013 Analytics Income"], ["superwallet-6.png", "Super Wallets \u2013 Analytics Expenses"]], "8": [["ultramobile-1.png", "Ultra Mobile App Clone \u2013 Welcome Screen"], ["ultramobile-2.png", "Ultra Mobile App Clone \u2013 Login"]]};
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Mobile menu
+const navLinks = document.getElementById('navLinks');
+document.getElementById('menuBtn').addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// Active nav link on scroll
+const sections = [...document.querySelectorAll('section[id]')];
+const links = [...navLinks.querySelectorAll('a')];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => spy.observe(s));
+
+// Reveal on scroll
+const rev = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => rev.observe(el));
+
+// Project filters
+document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const f = btn.dataset.f;
+  document.querySelectorAll('.project').forEach(p => {
+    p.classList.toggle('hide', f !== 'all' && p.dataset.cat !== f);
+    if (!p.classList.contains('hide')) p.classList.add('in');
+  });
+}));
+
+// Lightbox
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+let cur = null, idx = 0;
+function show() {
+  const [src, cap] = GALLERIES[cur][idx];
+  lbImg.src = src; lbImg.alt = cap;
+  lbCap.textContent = cap + '  (' + (idx + 1) + ' / ' + GALLERIES[cur].length + ')';
+}
+function step(d) { idx = (idx + d + GALLERIES[cur].length) % GALLERIES[cur].length; show(); }
+document.querySelectorAll('.shot').forEach(s => s.addEventListener('click', () => {
+  cur = s.dataset.g; idx = +s.dataset.i; show(); lb.classList.add('open'); document.body.style.overflow = 'hidden';
+}));
+function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('lbClose').onclick = close;
+document.getElementById('lbPrev').onclick = () => step(-1);
+document.getElementById('lbNext').onclick = () => step(1);
+lb.addEventListener('click', e => { if (e.target === lb) close(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+</script>
+</body>
+</html>
